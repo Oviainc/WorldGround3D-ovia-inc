@@ -1,3 +1,37 @@
+![Ovia Inc — WorldGround3D teaser: any prompt in, metric 3D boxes out, across phones, RGB-D scanners, car rigs and web images](assets/teaser.jpg)
+
+## Ovia Inc — WorldGround3D fork
+
+This repository is a fork of [PolyU-VCLab/WorldGround3D](https://github.com/PolyU-VCLab/WorldGround3D), held in the Ovia Inc collection as a reference. Modifications by Ovia Inc: this header (Ovia section, Story, and evaluation note), added December 2026. Upstream code and content are otherwise unchanged from the fork point, except where a later commit says so. All credit for the project belongs to the upstream authors and contributors; the licence is Apache-2.0, as recorded in the upstream repository.
+
+OVIA is a studio and a lab that designs, builds and runs technology for anyone, in any domain: systems that answer, learn, create, immerse, secure and last, all of it managed end to end. This fork sits on the perception shelf of that work, held as the reference for promptable 3D grounding from a single image.
+
+### What this is
+
+WorldGround3D is a step toward general 3D grounding: a single model that takes one RGB image and any prompt, a category name, a point, a 2D box, a referring expression or a reasoning query, and returns the complete set of intended objects as metric 3D boxes, on calibrated and uncalibrated cameras, indoors and outdoors. The upstream project pairs a LoRA adapted Qwen3.5-2B vision language model, which reasons in language space, with a parallel 3D decoder that lifts every target into metric 3D. The repository carries the training and inference code, the evaluation kit, and the recipes behind the WorldGround3D Engine, which turns 3D detection annotations from 12 sources into verified language queries (WorldGround3D-1M, 1,059,907 training queries) and the human reviewed WorldGround3D-Bench (17,371 queries). The upstream README reports 56.31 ODS on WorldGround3D-Bench, and links the paper, the project page, and the model and datasets on Hugging Face.
+
+### Story
+
+A prompt that names a thing in a picture is easy. A prompt that locates it, in metres, from one photograph taken by an unknown camera, is the harder problem underneath the perception questions that recur across the studio's systems work: scene understanding for immersive surfaces, spatial answers from assistants, and located evidence for records. WorldGround3D treats that problem whole rather than in task sized pieces, and publishes the model, the data engine and the benchmark together, which makes it a complete study object rather than a demo. We forked PolyU-VCLab/WorldGround3D in December 2026 to hold that study object in the collection, beside the vision and grounding references. The code stays upstream work under Apache-2.0; the fork claims nothing beyond curation, study and reference use.
+
+### What we evaluate
+
+- The unified prompt interface: categories, points, boxes and referring expressions resolved into one target set of any size, including the empty set.
+- Canonical virtual depth and the camera head, as the pattern for running one model across calibrated and uncalibrated images.
+- The data engine: scheduled query generation with an independent verification pass, as a recipe for building grounding data at scale.
+- The benchmark design: held out scenes and unseen domains, with human review on every query.
+
+### Version française — section Ovia
+
+Ce dépôt est un fork de [PolyU-VCLab/WorldGround3D](https://github.com/PolyU-VCLab/WorldGround3D), conservé dans la collection Ovia Inc comme référence. Modifications par Ovia Inc : cet en-tête, ajouté en décembre 2026. Le code et le contenu en amont sont par ailleurs inchangés par rapport au point de fork. Tout le crédit du projet revient aux auteurs et contributeurs en amont; la licence est Apache-2.0, telle qu'enregistrée dans le dépôt en amont. Nous conservons WorldGround3D, un modèle qui localise en 3D métrique, à partir d'une seule image et d'une consigne libre, les objets visés par la consigne, comme référence pour la perception guidée par le langage : un seul modèle pour les catégories, les points, les cadres et les expressions de référence, étudié comme patron pour les systèmes de vision que nous exploitons.
+
+### Versión en español — sección Ovia
+
+Este repositorio es un fork de [PolyU-VCLab/WorldGround3D](https://github.com/PolyU-VCLab/WorldGround3D), conservado en la colección de Ovia Inc como referencia. Modificaciones de Ovia Inc: este encabezado, añadido en diciembre de 2026. El código y el contenido originales permanecen por lo demás sin cambios desde el punto de fork. Todo el crédito del proyecto corresponde a los autores y colaboradores originales; la licencia es Apache-2.0, según consta en el repositorio original. Conservamos WorldGround3D, un modelo que localiza en 3D métrico, desde una sola imagen y una instrucción libre, los objetos indicados por la instrucción, como referencia para la percepción guiada por lenguaje: un solo modelo para categorías, puntos, cajas y expresiones de referencia, estudiado como patrón para los sistemas de visión que operamos.
+
+
+---
+
 <h1 align="center">🌍 WorldGround3D: Any-Prompt Monocular 3D Grounding in the Wild</h1>
 
 <p align="center"><b>Towards general 3D grounding: any prompt, any camera, any scene, in metric 3D.</b></p>
